@@ -1,0 +1,19 @@
+{
+  "project_id": "demo-customer-project",
+  "compute_instances": [
+    {"name": "web-server-1", "status": "RUNNING", "cpu_utilization_avg_pct": 62, "last_used_days_ago": 1},
+    {"name": "batch-worker-2", "status": "RUNNING", "cpu_utilization_avg_pct": 2, "last_used_days_ago": 45},
+    {"name": "staging-vm", "status": "TERMINATED", "cpu_utilization_avg_pct": 0, "last_used_days_ago": 120},
+    {"name": "db-replica-1", "status": "RUNNING", "cpu_utilization_avg_pct": 71, "last_used_days_ago": 0}
+  ],
+  "iam_bindings": [
+    {"member": "user:alice@customer.com", "role": "roles/owner", "scope": "project"},
+    {"member": "user:bob@customer.com", "role": "roles/viewer", "scope": "project"},
+    {"member": "serviceAccount:ci-bot@demo.iam.gserviceaccount.com", "role": "roles/editor", "scope": "project"},
+    {"member": "user:carol@customer.com", "role": "roles/storage.objectViewer", "scope": "bucket:reports"}
+  ],
+  "budgets": [
+    {"name": "compute-budget", "scope": "compute", "amount_usd": 5000, "alert_thresholds_pct": [50, 90, 100]}
+  ],
+  "billing_scopes_without_budget": ["storage", "networking"]
+}

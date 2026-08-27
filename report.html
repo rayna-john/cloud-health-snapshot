@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Cloud Health Snapshot — demo-customer-project</title>
+<style>
+body { font-family: -apple-system, Arial, sans-serif; max-width: 800px; margin: 40px auto; color: #1a1a1a; }
+h1 { font-size: 22px; margin-bottom: 4px; }
+.subtitle { color: #666; margin-bottom: 24px; }
+.score { font-size: 48px; font-weight: bold; color: #c0392b; }
+.score-label { color: #666; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0 28px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eee; font-size: 14px; }
+th { color: #888; font-weight: 600; font-size: 12px; text-transform: uppercase; }
+.ok { color: #1a7f37; }
+section h2 { font-size: 15px; color: #333; border-left: 3px solid #4285F4; padding-left: 8px; }
+footer { color: #999; font-size: 12px; margin-top: 32px; }
+</style></head>
+<body>
+<h1>Cloud Health Snapshot</h1>
+<div class="subtitle">Project: demo-customer-project — generated 2026-08-27 20:17</div>
+<div class="score-label">Health Score</div>
+<div class="score">50/100</div>
+
+<section><h2>Idle / Underutilized Resources</h2>
+<table><tr><th>Resource</th><th>Finding</th></tr><tr><td>batch-worker-2</td><td>CPU avg 2%, unused 45+ days</td></tr><tr><td>staging-vm</td><td>Terminated but likely still billed for attached disks/IPs</td></tr></table></section>
+
+<section><h2>IAM Over-Permissioning</h2>
+<table><tr><th>Member</th><th>Role / Note</th></tr><tr><td colspan='2'>('user:alice@customer.com', 'roles/owner', 'Broad project-level role — consider scoping down')</td></tr><tr><td colspan='2'>('serviceAccount:ci-bot@demo.iam.gserviceaccount.com', 'roles/editor', 'Broad project-level role — consider scoping down')</td></tr></table></section>
+
+<section><h2>Budget Alert Coverage Gaps</h2>
+<table><tr><th colspan="2">Gap</th></tr><tr><td colspan='2'>storage</td></tr><tr><td colspan='2'>networking</td></tr></table></section>
+
+<footer>Cloud Health Snapshot — a lightweight architecture review tool modeled on the checks a Technical Account Manager runs during a customer health review.</footer>
+</body></html>
